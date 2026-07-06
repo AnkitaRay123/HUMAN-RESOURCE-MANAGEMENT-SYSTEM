@@ -20,7 +20,7 @@ export default function MyLeave() {
 
   const fetchLeaves = async () => {
     try {
-      const token = localStorage.getItem('token');
+      const token = localStorage.getItem('token') || localStorage.getItem('hrms_token');
       const res = await fetch('http://localhost:4000/api/leave/my', {
         headers: {
           'Authorization': `Bearer ${token}`
@@ -51,7 +51,7 @@ export default function MyLeave() {
     e.preventDefault();
     setLoading(true);
     try {
-      const token = localStorage.getItem('token');
+      const token = localStorage.getItem('token') || localStorage.getItem('hrms_token');
       const res = await fetch('http://localhost:4000/api/leave/apply', {
         method: 'POST',
         headers: {
@@ -74,7 +74,7 @@ export default function MyLeave() {
         setToDate('');
         fetchLeaves(); // Refresh
       } else {
-        alert(data.error || 'Failed to apply');
+        alert(data.message || data.error || 'Failed to apply');
       }
     } catch (err) {
       alert('Error connecting to backend');

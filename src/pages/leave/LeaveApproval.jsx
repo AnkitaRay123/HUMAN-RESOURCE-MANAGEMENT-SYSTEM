@@ -12,7 +12,7 @@ export default function LeaveApproval() {
 
   const fetchAllLeaves = async () => {
     try {
-      const token = localStorage.getItem('token');
+      const token = localStorage.getItem('token') || localStorage.getItem('hrms_token');
       const res = await fetch('http://localhost:4000/api/leave/all', {
         headers: {
           'Authorization': `Bearer ${token}`
@@ -45,7 +45,7 @@ export default function LeaveApproval() {
 
   const updateStatus = async (id, status) => {
     try {
-      const token = localStorage.getItem('token');
+      const token = localStorage.getItem('token') || localStorage.getItem('hrms_token');
       const res = await fetch(`http://localhost:4000/api/leave/${id}/status`, {
         method: 'PUT',
         headers: {
@@ -58,7 +58,7 @@ export default function LeaveApproval() {
       if (data.success) {
         setRequests(reqs => reqs.map(r => r.id === id ? { ...r, status } : r));
       } else {
-        alert(data.error || 'Failed to update status');
+        alert(data.message || data.error || 'Failed to update status');
       }
     } catch (err) {
       alert('Error updating leave request');
