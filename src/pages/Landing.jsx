@@ -6,6 +6,7 @@ import {
   Users, CalendarDays, DollarSign, BarChart3, ShieldCheck, Zap
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import LogoImage from '../assets/logo.png';
 
 export default function Landing() {
   const navigate = useNavigate();
@@ -67,9 +68,7 @@ export default function Landing() {
       <header className="sticky top-0 z-40 w-full bg-white/75 dark:bg-gray-950/75 backdrop-blur-md border-b border-gray-200 dark:border-gray-900 transition-colors">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-xl flex items-center justify-center shadow-lg">
-              <Briefcase className="w-5 h-5 text-white" />
-            </div>
+            <img src={LogoImage} className="w-9 h-9 rounded-xl object-cover shadow-lg" alt="Logo" />
             <span className="font-bold text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400">HRMS Suite</span>
           </div>
           

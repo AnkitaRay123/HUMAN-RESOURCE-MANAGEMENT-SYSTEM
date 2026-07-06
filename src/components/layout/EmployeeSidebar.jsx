@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import Avatar from '../common/Avatar';
+import LogoImage from '../../assets/logo.png';
 
 const menuItems = [
   { icon: LayoutDashboard, label: 'Dashboard',   path: '/emp/dashboard' },
@@ -36,9 +37,7 @@ export default function EmployeeSidebar({ collapsed, setCollapsed, mobileOpen, s
     <div className="flex flex-col h-full overflow-hidden">
       <div className={`h-16 flex items-center ${collapsed ? 'justify-center px-0' : 'px-6'} border-b border-gray-800 flex-shrink-0 transition-all duration-300`}>
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-lg flex items-center justify-center flex-shrink-0">
-            <Briefcase className="w-4 h-4 text-white" />
-          </div>
+          <img src={LogoImage} className="w-8 h-8 rounded-lg object-cover flex-shrink-0" alt="Logo" />
           {!collapsed && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="whitespace-nowrap overflow-hidden">
               <span className="text-white font-bold text-lg leading-none block">Employee</span>

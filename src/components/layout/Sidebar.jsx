@@ -6,6 +6,7 @@ import {
   ChevronLeft, Briefcase, CheckCircle2,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import LogoImage from '../../assets/logo.png';
 
 const navItems = [
   { to: '/dashboard',      icon: LayoutDashboard, label: 'Dashboard'      },
@@ -29,9 +30,7 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
     <div className="flex flex-col h-full bg-white dark:bg-gray-900 border-r border-gray-100 dark:border-gray-800">
       {/* Logo */}
       <div className={`flex items-center gap-3 px-4 h-16 border-b border-gray-100 dark:border-gray-800 flex-shrink-0 ${collapsed && !isMobile ? 'justify-center px-2' : ''}`}>
-        <div className="w-8 h-8 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm">
-          <Briefcase className="w-4 h-4 text-white" />
-        </div>
+        <img src={LogoImage} className="w-8 h-8 rounded-xl object-cover flex-shrink-0 shadow-sm" alt="Logo" />
         <AnimatePresence initial={false}>
           {(!collapsed || isMobile) && (
             <motion.div
