@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import LogoImage from '../assets/logo.png';
+import HeroImage from '../assets/hero_workspace.png';
 
 export default function Landing() {
   const navigate = useNavigate();
@@ -134,13 +135,10 @@ export default function Landing() {
               className="lg:col-span-5"
             >
               <div className="relative group rounded-3xl p-1.5 bg-gradient-to-br from-indigo-500/20 to-violet-500/20 dark:from-indigo-400/10 dark:to-violet-400/10 border border-white/20 shadow-2xl overflow-hidden aspect-[4/3] sm:aspect-video lg:aspect-square xl:aspect-[4/3]">
-                <video
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
+                <img
                   className="w-full h-full object-cover rounded-[1.25rem] shadow-inner"
-                  src="https://assets.mixkit.co/videos/preview/mixkit-business-people-meeting-in-a-modern-office-48480-large.mp4"
+                  src={HeroImage}
+                  alt="Professional office workspace collaboration"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none rounded-[1.25rem]" />
               </div>
