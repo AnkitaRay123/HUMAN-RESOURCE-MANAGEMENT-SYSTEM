@@ -18,8 +18,8 @@ export default function Landing() {
   const handleRegisterSubmit = async (e) => {
     e.preventDefault();
     
-    // Validate email format strictly
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // Validate email format (requires an @ sign with characters on both sides)
+    const emailRegex = /^[^\s@]+@[^\s@]+$/;
     if (!emailRegex.test(email)) {
       alert("Please enter a valid email address.");
       return;
