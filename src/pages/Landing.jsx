@@ -63,8 +63,21 @@ export default function Landing() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 flex flex-col font-sans transition-colors duration-300">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 flex flex-col font-sans transition-colors duration-300 relative">
       
+      {/* Background Looping Tech Video */}
+      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover opacity-[0.06] dark:opacity-[0.03] filter blur-[1px]"
+          src="https://assets.mixkit.co/videos/preview/mixkit-abstract-glowing-digital-connections-40722-large.mp4"
+        />
+        <div className="absolute inset-0 bg-gradient-to-tr from-gray-50/20 via-transparent to-gray-50/20 dark:from-gray-950/20 dark:via-transparent dark:to-gray-950/20" />
+      </div>
+
       {/* ── Navbar ───────────────────────────────────────────────────────────── */}
       <header className="sticky top-0 z-40 w-full bg-white/75 dark:bg-gray-950/75 backdrop-blur-md border-b border-gray-200 dark:border-gray-900 transition-colors">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
