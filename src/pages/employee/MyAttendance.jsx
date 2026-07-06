@@ -34,8 +34,10 @@ export default function MyAttendance() {
   const todayStr = new Date().toISOString().split('T')[0];
   const todayRecord = attendance.find(r => r.date === todayStr);
   const isCheckedIn = todayRecord && todayRecord.check_out === '--';
+  const isCheckedOut = todayRecord && todayRecord.check_out !== '--';
 
   const handleAttendanceAction = async () => {
+    if (isCheckedOut) return;
     setActionLoading(true);
     try {
       const token = localStorage.getItem('token') || localStorage.getItem('hrms_token');
@@ -74,11 +76,23 @@ export default function MyAttendance() {
         </div>
         <button 
           onClick={handleAttendanceAction}
-          disabled={actionLoading}
-          className={`flex items-center gap-2 text-white px-5 py-2.5 rounded-xl font-medium transition-colors disabled:opacity-55 ${isCheckedIn ? 'bg-rose-600 hover:bg-rose-700' : 'bg-indigo-600 hover:bg-indigo-700'}`}
+          disabled={actionLoading || isCheckedOut}
+          className={`flex items-center gap-2 text-white px-5 py-2.5 rounded-xl font-medium transition-colors ${
+            isCheckedOut 
+              ? 'bg-gray-200 dark:bg-gray-800 text-gray-400 dark:text-gray-500 cursor-not-allowed' 
+              : isCheckedIn 
+                ? 'bg-rose-600 hover:bg-rose-700' 
+                : 'bg-indigo-600 hover:bg-indigo-700'
+          }`}
         >
           <Clock className="w-4 h-4" /> 
-          {actionLoading ? 'Processing...' : isCheckedIn ? 'Web Check-out' : 'Web Check-in'}
+          {actionLoading 
+            ? 'Processing...' 
+            : isCheckedOut 
+              ? 'Checked Out Today' 
+              : isCheckedIn 
+                ? 'Web Check-out' 
+                : 'Web Check-in'}
         </button>
       </motion.div>
 
