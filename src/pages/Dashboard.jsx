@@ -128,7 +128,7 @@ export default function Dashboard() {
               { label: now.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }), sub: 'Today' },
               { label: user?.department || 'HR Dept', sub: 'Department' },
             ].map(({ label, sub }) => (
-              <div key={sub} className="bg-white/15 backdrop-blur-sm rounded-xl px-4 py-2.5 border border-white/20">
+              <div key={sub} className="bg-indigo-800/40 rounded-xl px-4 py-2.5 border border-indigo-500/30">
                 <p className="text-[10px] text-indigo-200 font-medium">{sub}</p>
                 <p className="text-white font-semibold text-sm mt-0.5">{label}</p>
               </div>

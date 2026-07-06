@@ -111,30 +111,30 @@ export default function Landing() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ duration: 0.4 }}
-            className="z-10 bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl shadow-2xl w-full max-w-md p-8 relative"
+            className="z-10 bg-white dark:bg-gray-900 border border-gray-250 dark:border-gray-800 rounded-3xl shadow-2xl w-full max-w-md p-8 relative"
           >
             <button 
               onClick={() => setIsRegistering(false)} 
-              className="absolute top-5 right-5 w-8 h-8 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
+              className="absolute top-5 right-5 w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:bg-gray-200 transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
             
             <div className="mb-6 text-center">
-              <h2 className="text-3xl font-bold text-white">Create Account</h2>
-              <p className="text-sm text-indigo-100 mt-2 font-medium">Join us to discover top talent.</p>
+              <h2 className="text-3xl font-bold text-gray-950 dark:text-white">Create Account</h2>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-2 font-medium">Join us to discover top talent.</p>
             </div>
             
             <form onSubmit={handleRegisterSubmit} className="space-y-4">
               <div>
                 <div className="relative">
-                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-indigo-200" />
+                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                   <input 
                     type="email" 
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                     placeholder="Email ID" 
-                    className="w-full pl-12 pr-4 py-3.5 bg-white/5 border border-white/20 rounded-xl text-white placeholder-indigo-200/70 focus:bg-white/10 focus:ring-2 focus:ring-white/30 outline-none transition-all"
+                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-gray-850 border border-gray-200 dark:border-gray-750 rounded-xl text-gray-800 dark:text-gray-100 placeholder-gray-400 focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/20 outline-none transition-all"
                     required
                   />
                 </div>
@@ -142,14 +142,14 @@ export default function Landing() {
               
               <div>
                 <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-indigo-200" />
+                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                   <input 
                     type="password" 
                     value={password}
                     onChange={e => setPassword(e.target.value)}
                     placeholder="Password" 
                     minLength={8}
-                    className="w-full pl-12 pr-4 py-3.5 bg-white/5 border border-white/20 rounded-xl text-white placeholder-indigo-200/70 focus:bg-white/10 focus:ring-2 focus:ring-white/30 outline-none transition-all"
+                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-gray-850 border border-gray-200 dark:border-gray-750 rounded-xl text-gray-800 dark:text-gray-100 placeholder-gray-400 focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/20 outline-none transition-all"
                     required
                   />
                 </div>
@@ -157,27 +157,27 @@ export default function Landing() {
               
               <div>
                 <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-indigo-200" />
+                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                   <input 
                     type="password" 
                     value={confirmPassword}
                     onChange={e => setConfirmPassword(e.target.value)}
                     placeholder="Re-enter Password" 
                     minLength={8}
-                    className="w-full pl-12 pr-4 py-3.5 bg-white/5 border border-white/20 rounded-xl text-white placeholder-indigo-200/70 focus:bg-white/10 focus:ring-2 focus:ring-white/30 outline-none transition-all"
+                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-gray-850 border border-gray-200 dark:border-gray-750 rounded-xl text-gray-800 dark:text-gray-100 placeholder-gray-400 focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/20 outline-none transition-all"
                     required
                   />
                 </div>
               </div>
-
+ 
               <div className="grid grid-cols-2 gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => setRole('HR')}
                   className={`flex items-center justify-center gap-2 py-3 rounded-xl border transition-all duration-200 ${
                     role === 'HR' 
-                      ? 'bg-white text-indigo-700 border-white shadow-lg' 
-                      : 'bg-white/5 border-white/20 text-white hover:bg-white/10'
+                      ? 'bg-blue-600 text-white border-blue-600 shadow-md' 
+                      : 'bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100'
                   }`}
                 >
                       <Briefcase className="w-4 h-4" />
@@ -188,31 +188,31 @@ export default function Landing() {
                       onClick={() => setRole('Employee')}
                       className={`flex items-center justify-center gap-2 py-3 rounded-xl border transition-all duration-200 ${
                         role === 'Employee' 
-                          ? 'bg-white text-indigo-700 border-white shadow-lg' 
-                          : 'bg-white/5 border-white/20 text-white hover:bg-white/10'
+                          ? 'bg-blue-600 text-white border-blue-600 shadow-md' 
+                          : 'bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100'
                       }`}
                     >
                       <User className="w-4 h-4" />
                       <span className="font-semibold text-sm">Employee</span>
                     </button>
                   </div>
-
+ 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full mt-4 bg-white text-indigo-700 hover:bg-indigo-50 font-bold py-3.5 rounded-xl shadow-xl transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 {loading ? 'Processing...' : 'Register Account'} 
                 {!loading && <ArrowRight className="w-4 h-4" />}
               </button>
-
+ 
               <div className="text-center mt-4">
-                <p className="text-sm text-indigo-200">
+                <p className="text-sm text-gray-500 dark:text-gray-400">
                   Already have an account?{' '}
                   <button 
                     type="button" 
                     onClick={() => navigate('/login')} 
-                    className="text-white font-semibold hover:underline"
+                    className="text-blue-600 dark:text-blue-400 font-semibold hover:underline"
                   >
                     Log In
                   </button>
