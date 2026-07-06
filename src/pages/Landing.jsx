@@ -213,6 +213,25 @@ export default function Landing() {
       <section className="py-20 text-center max-w-4xl mx-auto px-6">
         <div className="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-3xl p-10 md:p-16 text-white shadow-xl relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.08),transparent)]" />
+          
+          {/* Botanical Leaf Left */}
+          <div className="absolute -left-10 -bottom-10 w-48 h-48 opacity-15 text-white pointer-events-none select-none">
+            <svg viewBox="0 0 200 200" fill="currentColor" className="w-full h-full transform rotate-45">
+              <path d="M100 10C100 10 140 60 140 100C140 140 100 190 100 190C100 190 60 140 60 100C60 60 100 10 100 10ZM100 30C80 70 80 120 100 170C120 120 120 70 100 30Z" />
+              <path d="M100 190 Q120 100 170 80 M100 160 Q130 90 160 50" stroke="currentColor" strokeWidth="2" fill="none" />
+              <path d="M100 190 Q80 100 30 80 M100 160 Q70 90 40 50" stroke="currentColor" strokeWidth="2" fill="none" />
+            </svg>
+          </div>
+          
+          {/* Botanical Leaf Right */}
+          <div className="absolute -right-8 -top-8 w-44 h-44 opacity-15 text-white pointer-events-none select-none">
+            <svg viewBox="0 0 200 200" fill="currentColor" className="w-full h-full transform -rotate-12">
+              <path d="M100 10C100 10 140 60 140 100C140 140 100 190 100 190C100 190 60 140 60 100C60 60 100 10 100 10ZM100 30C80 70 80 120 100 170C120 120 120 70 100 30Z" />
+              <path d="M100 190 Q120 100 170 80" stroke="currentColor" strokeWidth="2" fill="none" />
+              <path d="M100 190 Q80 100 30 80" stroke="currentColor" strokeWidth="2" fill="none" />
+            </svg>
+          </div>
+
           <div className="relative z-10 space-y-6">
             <h2 className="text-3xl md:text-4xl font-extrabold leading-tight">Ready to streamline your HR workspace?</h2>
             <p className="text-indigo-100 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
@@ -220,7 +239,7 @@ export default function Landing() {
             </p>
             <button 
               onClick={() => setIsRegistering(true)} 
-              className="bg-white text-indigo-700 hover:bg-indigo-50 font-bold px-8 py-3.5 rounded-xl shadow-lg transition-all inline-flex items-center gap-2 cursor-pointer"
+              className="bg-black hover:bg-gray-900 text-white font-bold px-8 py-3.5 rounded-xl shadow-xl hover:shadow-black/35 hover:scale-105 transition-all inline-flex items-center gap-2 cursor-pointer border border-white/10"
             >
               Get Started Free <ArrowRight className="w-5 h-5" />
             </button>
