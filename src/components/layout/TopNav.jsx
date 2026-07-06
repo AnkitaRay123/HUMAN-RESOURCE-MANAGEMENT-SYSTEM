@@ -52,17 +52,36 @@ export default function TopNav({ setMobileOpen }) {
   const unread = notifList.filter(n => !n.read).length;
   const page   = breadcrumbMap[location.pathname] || 'HRMS';
 
+  const [scrolled, setScrolled] = useState(false);
+
   useEffect(() => {
     const handler = (e) => {
       if (notifRef.current && !notifRef.current.contains(e.target))   setShowNotif(false);
       if (profileRef.current && !profileRef.current.contains(e.target)) setShowProfile(false);
     };
+    
+    const handleScroll = (e) => {
+      const target = e.target;
+      if (target && (target.tagName === 'MAIN' || target.id === 'main-scroll-container')) {
+        if (target.scrollTop > 10) {
+          setScrolled(true);
+        } else {
+          setScrolled(false);
+        }
+      }
+    };
+
     document.addEventListener('mousedown', handler);
-    return () => document.removeEventListener('mousedown', handler);
+    window.addEventListener('scroll', handleScroll, true);
+    
+    return () => {
+      document.removeEventListener('mousedown', handler);
+      window.removeEventListener('scroll', handleScroll, true);
+    };
   }, []);
 
   return (
-    <header className="h-16 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between px-4 lg:px-6 flex-shrink-0">
+    <header className={`h-16 bg-white dark:bg-gray-900 border-b flex items-center justify-between px-4 lg:px-6 flex-shrink-0 sticky top-0 z-30 transition-all duration-300 ${scrolled ? 'shadow-md shadow-gray-100/50 dark:shadow-gray-950/40 border-gray-200/50 dark:border-gray-800/80' : 'border-gray-100 dark:border-gray-800'}`}>
       {/* Left */}
       <div className="flex items-center gap-4">
         <button
