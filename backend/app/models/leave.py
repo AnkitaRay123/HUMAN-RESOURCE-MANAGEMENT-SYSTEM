@@ -17,6 +17,9 @@ class LeaveRequest(db.Model):
     # Relationship
     employee = db.relationship('User', backref=db.backref('leave_requests', lazy=True))
 
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+
     def to_dict(self):
         return {
             "id": self.id,

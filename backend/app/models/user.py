@@ -23,6 +23,9 @@ class User(db.Model):
     is_active = db.Column(db.Boolean, default=True, nullable=False)
     join_date = db.Column(db.Date, nullable=True)
     
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        
     def set_password(self, plaintext_password):
         """
         Hashes password using bcrypt.
