@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Search, Plus, Filter, Edit2, Trash2, Eye, Download } from 'lucide-react';
@@ -6,11 +6,12 @@ import Avatar from '../../components/common/Avatar';
 import Badge, { statusColor } from '../../components/common/Badge';
 import Modal from '../../components/common/Modal';
 import EmployeeForm from './EmployeeForm';
-import { employees as initialEmployees, departments } from '../../data/sampleData';
+import { departments } from '../../data/sampleData';
 
 export default function EmployeeList() {
   const navigate = useNavigate();
-  const [employees, setEmployees] = useState(initialEmployees);
+  const [employees, setEmployees] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [deptFilter, setDeptFilter] = useState('All');
   const [statusFilter, setStatusFilter] = useState('All');
@@ -19,29 +20,88 @@ export default function EmployeeList() {
   const [deleteEmp, setDeleteEmp] = useState(null);
   const [view, setView] = useState('table'); // 'table' | 'grid'
 
+  const fetchEmployees = async () => {
+    try {
+      const token = localStorage.getItem('token') || localStorage.getItem('hrms_token');
+      const res = await fetch('http://localhost:4000/api/employees', {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
+      const data = await res.json();
+      if (data.success && data.data && data.data.employees) {
+        setEmployees(data.data.employees);
+      }
+    } catch (err) {
+      console.error("Error fetching employees:", err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchEmployees();
+  }, []);
+
   const filtered = employees.filter(e => {
-    const matchSearch = e.name.toLowerCase().includes(search.toLowerCase()) ||
-      e.email.toLowerCase().includes(search.toLowerCase()) ||
-      e.position.toLowerCase().includes(search.toLowerCase());
+    const matchSearch = (e.name || '').toLowerCase().includes(search.toLowerCase()) ||
+      (e.email || '').toLowerCase().includes(search.toLowerCase()) ||
+      (e.position || '').toLowerCase().includes(search.toLowerCase());
     const matchDept = deptFilter === 'All' || e.department === deptFilter;
     const matchStatus = statusFilter === 'All' || e.status === statusFilter;
     return matchSearch && matchDept && matchStatus;
   });
 
-  const handleSave = (data) => {
-    if (editEmp) {
-      setEmployees(emps => emps.map(e => e.id === editEmp.id ? { ...e, ...data } : e));
-      setEditEmp(null);
-    } else {
-      const newEmp = { ...data, id: Date.now(), avatar: null };
-      setEmployees(emps => [...emps, newEmp]);
-      setShowAdd(false);
+  const handleSave = async (data) => {
+    try {
+      const token = localStorage.getItem('token') || localStorage.getItem('hrms_token');
+      const method = editEmp ? 'PUT' : 'POST';
+      const url = editEmp 
+        ? `http://localhost:4000/api/employees/${editEmp.id}`
+        : 'http://localhost:4000/api/employees';
+
+      const res = await fetch(url, {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify(data)
+      });
+      const resData = await res.json();
+      if (resData.success) {
+        await fetchEmployees();
+        setEditEmp(null);
+        setShowAdd(false);
+      } else {
+        alert(resData.message || resData.error || "Failed to save employee");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Error connecting to backend");
     }
   };
 
-  const handleDelete = () => {
-    setEmployees(emps => emps.filter(e => e.id !== deleteEmp.id));
-    setDeleteEmp(null);
+  const handleDelete = async () => {
+    try {
+      const token = localStorage.getItem('token') || localStorage.getItem('hrms_token');
+      const res = await fetch(`http://localhost:4000/api/employees/${deleteEmp.id}`, {
+        method: 'DELETE',
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
+      const resData = await res.json();
+      if (resData.success) {
+        setEmployees(emps => emps.filter(e => e.id !== deleteEmp.id));
+        setDeleteEmp(null);
+      } else {
+        alert(resData.message || resData.error || "Failed to delete employee");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Error connecting to backend");
+    }
   };
 
   return (
@@ -98,63 +158,66 @@ export default function EmployeeList() {
           </select>
           <div className="flex bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
             {['table','grid'].map(v => (
-              <button key={v} onClick={() => setView(v)}
-                className={`px-3 py-2.5 text-sm transition-colors ${view === v ? 'bg-violet-600 text-white' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+              <button
+                key={v}
+                onClick={() => setView(v)}
+                className={`p-2.5 text-xs font-semibold uppercase tracking-wider transition-colors ${view === v ? 'bg-violet-600 text-white' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
               >
-                {v === 'table' ? '☰' : '⊞'}
+                {v}
               </button>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Table View */}
       {view === 'table' ? (
+        /* Table View */
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
           className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden"
         >
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-gray-50 dark:bg-gray-800">
-                <tr>
-                  {['Employee', 'Department', 'Position', 'Salary', 'Join Date', 'Status', 'Actions'].map(h => (
-                    <th key={h} className="text-left text-xs font-semibold text-gray-500 dark:text-gray-400 px-4 py-3">{h}</th>
-                  ))}
+              <thead>
+                <tr className="border-b border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/30">
+                  <th className="text-left text-xs font-semibold text-gray-400 uppercase tracking-wider px-6 py-4">Employee</th>
+                  <th className="text-left text-xs font-semibold text-gray-400 uppercase tracking-wider px-4 py-4">Department</th>
+                  <th className="text-left text-xs font-semibold text-gray-400 uppercase tracking-wider px-4 py-4">Position</th>
+                  <th className="text-left text-xs font-semibold text-gray-400 uppercase tracking-wider px-4 py-4">Salary</th>
+                  <th className="text-left text-xs font-semibold text-gray-400 uppercase tracking-wider px-4 py-4">Join Date</th>
+                  <th className="text-left text-xs font-semibold text-gray-400 uppercase tracking-wider px-4 py-4">Status</th>
+                  <th className="text-left text-xs font-semibold text-gray-400 uppercase tracking-wider px-4 py-4">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-50 dark:divide-gray-800">
-                {filtered.length === 0 ? (
+              <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                {loading ? (
                   <tr>
-                    <td colSpan={7} className="text-center py-16 text-gray-400">
-                      <div className="flex flex-col items-center gap-2">
-                        <Search className="w-10 h-10 opacity-30" />
-                        <p className="text-sm">No employees found</p>
-                      </div>
-                    </td>
+                    <td colSpan={7} className="text-center py-12 text-gray-400">Loading employees data...</td>
                   </tr>
-                ) : filtered.map((emp, i) => (
+                ) : filtered.length === 0 ? (
+                  <tr>
+                    <td colSpan={7} className="text-center py-12 text-gray-400">No employees found</td>
+                  </tr>
+                ) : filtered.map((emp) => (
                   <motion.tr
                     key={emp.id}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.04 }}
-                    className="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors"
+                    layoutId={`emp-row-${emp.id}`}
+                    className="hover:bg-gray-50/70 dark:hover:bg-gray-850/30 transition-colors"
                   >
-                    <td className="px-4 py-3">
+                    <td className="px-6 py-3">
                       <div className="flex items-center gap-3">
-                        <Avatar name={emp.name} size="md" />
+                        <Avatar name={emp.name} size="sm" />
                         <div>
-                          <p className="text-sm font-medium text-gray-900 dark:text-white">{emp.name}</p>
-                          <p className="text-xs text-gray-400">{emp.email}</p>
+                          <p className="text-sm font-semibold text-gray-900 dark:text-white leading-tight">{emp.name}</p>
+                          <p className="text-xs text-gray-400 mt-0.5">{emp.email}</p>
                         </div>
                       </div>
                     </td>
                     <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">{emp.department}</td>
                     <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">{emp.position}</td>
-                    <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300 font-medium">₹{emp.salary.toLocaleString()}</td>
-                    <td className="px-4 py-3 text-sm text-gray-500 dark:text-gray-400">{emp.joinDate}</td>
+                    <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300 font-medium">₹{emp.salary ? emp.salary.toLocaleString() : '0'}</td>
+                    <td className="px-4 py-3 text-sm text-gray-500 dark:text-gray-400">{emp.joinDate || '—'}</td>
                     <td className="px-4 py-3"><Badge label={emp.status} color={statusColor(emp.status)} dot /></td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-1">
@@ -178,28 +241,34 @@ export default function EmployeeList() {
       ) : (
         /* Grid View */
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {filtered.map((emp, i) => (
-            <motion.div
-              key={emp.id}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: i * 0.04 }}
-              className="bg-white dark:bg-gray-900 rounded-2xl p-5 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-all group"
-            >
-              <div className="flex flex-col items-center text-center">
-                <Avatar name={emp.name} size="xl" />
-                <h4 className="mt-3 font-semibold text-gray-900 dark:text-white">{emp.name}</h4>
-                <p className="text-sm text-gray-500 dark:text-gray-400">{emp.position}</p>
-                <p className="text-xs text-gray-400 mt-0.5">{emp.department}</p>
-                <div className="mt-3"><Badge label={emp.status} color={statusColor(emp.status)} dot /></div>
-              </div>
-              <div className="flex gap-2 mt-4 justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <button onClick={() => navigate(`/employees/${emp.id}`)} className="flex-1 py-2 text-xs bg-violet-50 dark:bg-violet-900/20 text-violet-600 rounded-xl hover:bg-violet-100 transition-colors">View</button>
-                <button onClick={() => setEditEmp(emp)} className="flex-1 py-2 text-xs bg-blue-50 dark:bg-blue-900/20 text-blue-600 rounded-xl hover:bg-blue-100 transition-colors">Edit</button>
-                <button onClick={() => setDeleteEmp(emp)} className="flex-1 py-2 text-xs bg-red-50 dark:bg-red-900/20 text-red-500 rounded-xl hover:bg-red-100 transition-colors">Delete</button>
-              </div>
-            </motion.div>
-          ))}
+          {loading ? (
+            <div className="col-span-full text-center py-12 text-gray-400">Loading employees data...</div>
+          ) : filtered.length === 0 ? (
+            <div className="col-span-full text-center py-12 text-gray-400">No employees found</div>
+          ) : (
+            filtered.map((emp, i) => (
+              <motion.div
+                key={emp.id}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: i * 0.04 }}
+                className="bg-white dark:bg-gray-900 rounded-2xl p-5 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-all group"
+              >
+                <div className="flex flex-col items-center text-center">
+                  <Avatar name={emp.name} size="xl" />
+                  <h4 className="mt-3 font-semibold text-gray-900 dark:text-white">{emp.name}</h4>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">{emp.position}</p>
+                  <p className="text-xs text-gray-400 mt-0.5">{emp.department}</p>
+                  <div className="mt-3"><Badge label={emp.status} color={statusColor(emp.status)} dot /></div>
+                </div>
+                <div className="flex gap-2 mt-4 justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <button onClick={() => navigate(`/employees/${emp.id}`)} className="flex-1 py-2 text-xs bg-violet-50 dark:bg-violet-900/20 text-violet-600 rounded-xl hover:bg-violet-100 transition-colors">View</button>
+                  <button onClick={() => setEditEmp(emp)} className="flex-1 py-2 text-xs bg-blue-50 dark:bg-blue-900/20 text-blue-600 rounded-xl hover:bg-blue-100 transition-colors">Edit</button>
+                  <button onClick={() => setDeleteEmp(emp)} className="flex-1 py-2 text-xs bg-red-50 dark:bg-red-900/20 text-red-500 rounded-xl hover:bg-red-100 transition-colors">Delete</button>
+                </div>
+              </motion.div>
+            ))
+          )}
         </div>
       )}
 

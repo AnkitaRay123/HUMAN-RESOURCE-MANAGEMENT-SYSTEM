@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -9,18 +9,71 @@ import Avatar from '../../components/common/Avatar';
 import Badge, { statusColor } from '../../components/common/Badge';
 import Modal from '../../components/common/Modal';
 import EmployeeForm from './EmployeeForm';
-import { employees as initialEmployees, attendanceData, leaveRequests, payrollData } from '../../data/sampleData';
+import { attendanceData, leaveRequests, payrollData } from '../../data/sampleData';
 
 const tabs = ['Personal', 'Job Details', 'Attendance', 'Leave', 'Payroll'];
 
 export default function EmployeeProfile() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [employees, setEmployees] = useState(initialEmployees);
+  const [emp, setEmp] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('Personal');
   const [editOpen, setEditOpen] = useState(false);
 
-  const emp = employees.find(e => e.id === Number(id));
+  const fetchEmployee = async () => {
+    try {
+      const token = localStorage.getItem('token') || localStorage.getItem('hrms_token');
+      const res = await fetch(`http://localhost:4000/api/employees/${id}`, {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
+      const data = await res.json();
+      if (data.success && data.data && data.data.employee) {
+        setEmp(data.data.employee);
+      }
+    } catch (err) {
+      console.error("Error fetching employee:", err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchEmployee();
+  }, [id]);
+
+  const handleSave = async (data) => {
+    try {
+      const token = localStorage.getItem('token') || localStorage.getItem('hrms_token');
+      const res = await fetch(`http://localhost:4000/api/employees/${id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify(data)
+      });
+      const resData = await res.json();
+      if (resData.success) {
+        await fetchEmployee();
+        setEditOpen(false);
+      } else {
+        alert(resData.message || resData.error || "Failed to update employee");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Error connecting to backend");
+    }
+  };
+
+  if (loading) return (
+    <div className="flex justify-center items-center min-h-[400px]">
+      <p className="text-gray-500">Loading employee profile...</p>
+    </div>
+  );
+
   if (!emp) return (
     <div className="flex flex-col items-center justify-center min-h-[400px] gap-4">
       <User className="w-16 h-16 text-gray-300" />
@@ -34,11 +87,6 @@ export default function EmployeeProfile() {
   const empAttendance = attendanceData.filter(a => a.employee === emp.name);
   const empLeaves = leaveRequests.filter(l => l.employee === emp.name);
   const empPayroll = payrollData.filter(p => p.employee === emp.name);
-
-  const handleSave = (data) => {
-    setEmployees(emps => emps.map(e => e.id === emp.id ? { ...e, ...data } : e));
-    setEditOpen(false);
-  };
 
   const InfoRow = ({ icon: Icon, label, value }) => (
     <div className="flex items-start gap-3 py-3 border-b border-gray-50 dark:border-gray-800 last:border-0">
