@@ -54,9 +54,25 @@ export default function Attendance() {
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-gradient-to-r from-violet-600 to-purple-700 rounded-2xl p-6 text-white"
+        className="bg-gradient-to-r from-violet-600 to-purple-700 rounded-2xl p-6 text-white relative overflow-hidden"
       >
-        <div className="flex flex-col md:flex-row md:items-center gap-6">
+        {/* Botanical Leaf Left */}
+        <div className="absolute -left-10 -bottom-10 w-36 h-36 opacity-15 text-white pointer-events-none select-none">
+          <svg viewBox="0 0 200 200" fill="currentColor" className="w-full h-full transform rotate-45">
+            <path d="M100 10C100 10 140 60 140 100C140 140 100 190 100 190C100 190 60 140 60 100C60 60 100 10 100 10ZM100 30C80 70 80 120 100 170C120 120 120 70 100 30Z" />
+            <path d="M100 190 Q120 100 170 80" stroke="currentColor" strokeWidth="2" fill="none" />
+          </svg>
+        </div>
+        
+        {/* Botanical Leaf Right */}
+        <div className="absolute -right-8 -top-8 w-32 h-32 opacity-15 text-white pointer-events-none select-none">
+          <svg viewBox="0 0 200 200" fill="currentColor" className="w-full h-full transform -rotate-12">
+            <path d="M100 10C100 10 140 60 140 100C140 140 100 190 100 190C100 190 60 140 60 100C60 60 100 10 100 10ZM100 30C80 70 80 120 100 170C120 120 120 70 100 30Z" />
+            <path d="M100 190 Q120 100 170 80" stroke="currentColor" strokeWidth="2" fill="none" />
+          </svg>
+        </div>
+
+        <div className="flex flex-col md:flex-row md:items-center gap-6 relative z-10">
           <div className="flex-1">
             <p className="text-violet-200 text-sm">{today}</p>
             <p className="text-4xl font-bold font-mono mt-1 tracking-wide">
@@ -70,18 +86,28 @@ export default function Attendance() {
           <div className="flex gap-3">
             <motion.button
               whileTap={{ scale: 0.96 }}
+              whileHover={{ scale: 1.04 }}
               onClick={handleCheckIn}
               disabled={checkedIn}
-              className="flex items-center gap-2 px-6 py-3 bg-white text-violet-700 font-semibold rounded-xl hover:bg-violet-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
+              className={`flex items-center gap-2 px-6 py-3 font-semibold rounded-xl shadow-lg border border-white/10 transition-all ${
+                checkedIn 
+                  ? 'bg-white/10 text-white/50 cursor-not-allowed opacity-50' 
+                  : 'bg-black text-white hover:bg-gray-950 bg-gradient-to-b from-gray-900 to-black hover:from-black hover:to-gray-900 active:scale-95 cursor-pointer'
+              }`}
             >
               <CheckCircle className="w-5 h-5" />
               Check In
             </motion.button>
             <motion.button
               whileTap={{ scale: 0.96 }}
+              whileHover={{ scale: 1.04 }}
               onClick={handleCheckOut}
               disabled={!checkedIn}
-              className="flex items-center gap-2 px-6 py-3 bg-white/20 hover:bg-white/30 text-white font-semibold rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className={`flex items-center gap-2 px-6 py-3 font-semibold rounded-xl transition-all shadow-lg border border-white/10 ${
+                !checkedIn 
+                  ? 'bg-white/10 text-white/50 cursor-not-allowed opacity-50' 
+                  : 'bg-black text-white hover:bg-gray-950 bg-gradient-to-b from-gray-900 to-black hover:from-black hover:to-gray-900 active:scale-95 cursor-pointer'
+              }`}
             >
               <XCircle className="w-5 h-5" />
               Check Out

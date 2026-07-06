@@ -68,21 +68,32 @@ export default function MyAttendance() {
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-gray-900 rounded-2xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm flex items-center justify-between"
+        className="bg-white dark:bg-gray-900 rounded-2xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm flex items-center justify-between relative overflow-hidden"
       >
-        <div>
+        {/* Botanical Leaf Left */}
+        <div className="absolute -left-10 -bottom-10 w-24 h-24 opacity-[0.04] dark:opacity-[0.08] text-indigo-500 pointer-events-none select-none">
+          <svg viewBox="0 0 200 200" fill="currentColor" className="w-full h-full transform rotate-45">
+            <path d="M100 10C100 10 140 60 140 100C140 140 100 190 100 190C100 190 60 140 60 100C60 60 100 10 100 10Z" />
+          </svg>
+        </div>
+        {/* Botanical Leaf Right */}
+        <div className="absolute -right-8 -top-8 w-24 h-24 opacity-[0.04] dark:opacity-[0.08] text-indigo-500 pointer-events-none select-none">
+          <svg viewBox="0 0 200 200" fill="currentColor" className="w-full h-full transform -rotate-12">
+            <path d="M100 10C100 10 140 60 140 100C140 140 100 190 100 190C100 190 60 140 60 100C60 60 100 10 100 10Z" />
+          </svg>
+        </div>
+
+        <div className="relative z-10">
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">My Attendance</h1>
           <p className="text-gray-500 dark:text-gray-400">View your daily logs and check-in times.</p>
         </div>
         <button 
           onClick={handleAttendanceAction}
           disabled={actionLoading || isCheckedOut}
-          className={`flex items-center gap-2 text-white px-5 py-2.5 rounded-xl font-medium transition-colors ${
+          className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium transition-all shadow-lg border border-white/10 hover:scale-105 active:scale-95 z-10 relative cursor-pointer ${
             isCheckedOut 
-              ? 'bg-gray-200 dark:bg-gray-800 text-gray-400 dark:text-gray-500 cursor-not-allowed' 
-              : isCheckedIn 
-                ? 'bg-rose-600 hover:bg-rose-700' 
-                : 'bg-indigo-600 hover:bg-indigo-700'
+              ? 'bg-gray-200 dark:bg-gray-850 text-gray-400 dark:text-gray-500 cursor-not-allowed opacity-50' 
+              : 'bg-black text-white hover:bg-gray-950 bg-gradient-to-b from-gray-900 to-black hover:from-black hover:to-gray-900'
           }`}
         >
           <Clock className="w-4 h-4" /> 
