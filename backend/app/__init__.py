@@ -4,6 +4,7 @@ from app.config import Config
 from app.models.user import db
 from app.routes.auth_routes import auth_bp
 from app.routes.leave_routes import leave_bp
+from app.routes.attendance_routes import attendance_bp
 
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
@@ -35,6 +36,7 @@ def create_app(config_class=Config):
     # Register blueprints
     app.register_blueprint(auth_bp, url_prefix='/api/auth')
     app.register_blueprint(leave_bp, url_prefix='/api/leave')
+    app.register_blueprint(attendance_bp, url_prefix='/api/attendance')
     
     # Public health check endpoint
     @app.route('/api/health', methods=['GET'])
@@ -74,6 +76,7 @@ def create_app(config_class=Config):
         with app.app_context():
             from app.models.user import User
             from app.models.leave import LeaveRequest
+            from app.models.attendance import Attendance
             db.create_all()
             # Seed default admin user if database is completely empty
             if User.query.count() == 0:

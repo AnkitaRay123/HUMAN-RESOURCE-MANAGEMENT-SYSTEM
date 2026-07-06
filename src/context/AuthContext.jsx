@@ -28,6 +28,7 @@ export function AuthProvider({ children }) {
         setUser(data.data.user);
         localStorage.setItem('hrms_user', JSON.stringify(data.data.user));
         localStorage.setItem('hrms_token', data.data.token);
+        localStorage.setItem('token', data.data.token);
         return { success: true, user: data.data.user };
       } else {
         return { success: false, error: data.message || 'Invalid email or password' };
@@ -41,6 +42,7 @@ export function AuthProvider({ children }) {
     setUser(null);
     localStorage.removeItem('hrms_user');
     localStorage.removeItem('hrms_token');
+    localStorage.removeItem('token');
   };
 
   const updateUser = (data) => {
@@ -62,6 +64,7 @@ export function AuthProvider({ children }) {
         setUser(data.data.user);
         localStorage.setItem('hrms_user', JSON.stringify(data.data.user));
         localStorage.setItem('hrms_token', data.data.token);
+        localStorage.setItem('token', data.data.token);
         return { success: true };
       } else {
         return { success: false, error: data.message || 'Registration failed' };
