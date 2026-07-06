@@ -147,13 +147,13 @@ export default function Landing() {
               transition={{ duration: 0.6, delay: 0.15 }}
               className="lg:col-span-5"
             >
-              <div className="relative group rounded-3xl p-1.5 bg-gradient-to-br from-indigo-500/20 to-violet-500/20 dark:from-indigo-400/10 dark:to-violet-400/10 border border-white/20 shadow-2xl overflow-hidden aspect-[4/3] sm:aspect-video lg:aspect-square xl:aspect-[4/3]">
+              <div className="relative group rounded-3xl border border-indigo-500/30 dark:border-indigo-400/20 shadow-2xl overflow-hidden aspect-[4/3] sm:aspect-video lg:aspect-square xl:aspect-[4/3]">
                 <img
-                  className="w-full h-full object-cover rounded-[1.25rem] shadow-inner"
+                  className="w-full h-full object-cover rounded-3xl"
                   src={HeroImage}
                   alt="Professional office workspace collaboration"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none rounded-[1.25rem]" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent pointer-events-none" />
               </div>
             </motion.div>
             
