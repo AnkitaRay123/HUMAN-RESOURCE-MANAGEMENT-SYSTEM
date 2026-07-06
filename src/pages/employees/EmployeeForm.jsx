@@ -55,8 +55,8 @@ export default function EmployeeForm({ initial, onSave, onCancel }) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div className="p-6 space-y-6">
+    <form onSubmit={handleSubmit} className="flex flex-col max-h-[calc(90vh-60px)] overflow-hidden">
+      <div className="overflow-y-auto flex-1 p-6 space-y-6 scrollbar-thin">
         {/* Personal Info */}
         <div>
           <p className="text-xs font-semibold text-violet-600 uppercase tracking-wider mb-3">Personal Information</p>
@@ -94,7 +94,7 @@ export default function EmployeeForm({ initial, onSave, onCancel }) {
         </div>
       </div>
 
-      <div className="flex gap-3 px-6 py-4 border-t border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 rounded-b-2xl">
+      <div className="flex gap-3 px-6 py-4 border-t border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 rounded-b-2xl flex-shrink-0">
         <button type="button" onClick={onCancel} className="flex-1 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 text-sm transition-colors">
           Cancel
         </button>
