@@ -47,8 +47,8 @@ function StatCard({ title, value, subtitle, icon: Icon, color, trend, index }) {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.07 }}
-      whileHover={{ y: -3, transition: { duration: 0.18 } }}
-      className="bg-white dark:bg-gray-900 rounded-2xl p-5 border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow"
+      whileHover={{ y: -5, scale: 1.01, transition: { duration: 0.2 } }}
+      className="bg-white dark:bg-gray-900 rounded-2xl p-5 border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-lg hover:shadow-indigo-500/5 dark:hover:shadow-indigo-500/2 hover:border-indigo-500/50 dark:hover:border-indigo-500/30 transition-all duration-300 cursor-default"
     >
       <div className="flex items-start justify-between">
         <div className={`w-11 h-11 ${c.bg} rounded-xl flex items-center justify-center ring-1 ${c.ring}`}>
