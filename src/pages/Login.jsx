@@ -58,7 +58,7 @@ export default function Login() {
         {/* Logo */}
         <motion.div initial={{ opacity:0, y:-20 }} animate={{ opacity:1, y:0 }} className="relative z-10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-indigo-500 rounded-2xl flex items-center justify-center border border-indigo-400">
+            <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center border border-white/30">
               <Briefcase className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -67,7 +67,7 @@ export default function Login() {
             </div>
           </div>
         </motion.div>
- 
+
         {/* Main content */}
         <motion.div
           initial={{ opacity:0, x:-30 }}
@@ -82,7 +82,7 @@ export default function Login() {
           <p className="mt-4 text-indigo-200 text-base leading-relaxed max-w-xs">
             A complete HR platform to streamline employees, attendance, leave, and payroll — all in one beautiful interface.
           </p>
- 
+
           <div className="mt-10 space-y-4">
             {features.map(({ icon: Icon, title, desc }, i) => (
               <motion.div
@@ -92,7 +92,7 @@ export default function Login() {
                 transition={{ delay: 0.25 + i * 0.1 }}
                 className="flex items-start gap-4"
               >
-                <div className="w-10 h-10 bg-indigo-500 rounded-xl flex items-center justify-center flex-shrink-0 border border-indigo-400">
+                <div className="w-10 h-10 bg-white/15 rounded-xl flex items-center justify-center flex-shrink-0 border border-white/20">
                   <Icon className="w-5 h-5 text-white" />
                 </div>
                 <div>

@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Briefcase, Mail, Lock, User, X, AlertCircle } from 'lucide-react';
+import { 
+  ArrowRight, Briefcase, Mail, Lock, User, X, CheckCircle, 
+  Users, CalendarDays, DollarSign, BarChart3, ShieldCheck, Zap
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export default function Landing() {
   const navigate = useNavigate();
-  const { user, register } = useAuth();
+  const { register } = useAuth();
   
   const [isRegistering, setIsRegistering] = useState(false);
   const [email, setEmail] = useState('');
@@ -18,7 +21,6 @@ export default function Landing() {
   const handleRegisterSubmit = async (e) => {
     e.preventDefault();
     
-    // Validate email format (requires an @ sign with characters on both sides)
     const emailRegex = /^[^\s@]+@[^\s@]+$/;
     if (!emailRegex.test(email)) {
       alert("Please enter a valid email address.");
@@ -45,181 +47,294 @@ export default function Landing() {
         navigate('/dashboard');
       }
     } else {
-      alert(result.error || "Registration failed");
+      alert(result.message || result.error || "Registration failed");
     }
   };
 
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-700 flex flex-col items-center justify-center relative overflow-hidden">
-      {/* Decorative circles to match dashboard vibe */}
-      <div className="absolute -left-8 -top-8 w-64 h-64 bg-white/10 rounded-full blur-3xl" />
-      <div className="absolute right-16 -bottom-10 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
-      <div className="absolute right-0 top-0 w-48 h-48 bg-violet-500/30 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl" />
+  const features = [
+    { title: 'Employee Profiles', desc: 'Manage basic personal details, roles, salaries, and employment history dynamically.', icon: Users, color: 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50' },
+    { title: 'Leave Management', desc: 'Apply, track, approve, or reject employee leave requests with real-time status updates.', icon: CalendarDays, color: 'text-violet-600 dark:text-violet-400 bg-violet-50 dark:bg-violet-950/50' },
+    { title: 'Tactile Attendance', desc: 'One-click web check-in/out locks daily logs, calculating total hours and flags late status.', icon: CheckCircle, color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50' },
+    { title: 'Interactive Payroll', desc: 'Securely compute net salaries, review monthly payouts, and instantly download payslips.', icon: DollarSign, color: 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/50' },
+    { title: 'Analytics & Reports', desc: 'Visualize workforce trends, weekly attendance metrics, and department distributions.', icon: BarChart3, color: 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50' },
+    { title: 'Security & Control', desc: 'Role-based access permissions restricting administrative views to Admin and HR users.', icon: ShieldCheck, color: 'text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/50' }
+  ];
 
-      <AnimatePresence mode="wait">
-        {!isRegistering ? (
+  return (
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 flex flex-col font-sans transition-colors duration-300">
+      
+      {/* ── Navbar ───────────────────────────────────────────────────────────── */}
+      <header className="sticky top-0 z-40 w-full bg-white/75 dark:bg-gray-950/75 backdrop-blur-md border-b border-gray-200 dark:border-gray-900 transition-colors">
+        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-xl flex items-center justify-center shadow-lg">
+              <Briefcase className="w-5 h-5 text-white" />
+            </div>
+            <span className="font-bold text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400">HRMS Suite</span>
+          </div>
+          
+          <div className="flex items-center gap-3">
+            <button 
+              onClick={() => navigate('/login')} 
+              className="px-5 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+            >
+              Log In
+            </button>
+            <button 
+              onClick={() => setIsRegistering(true)} 
+              className="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition-all shadow-md cursor-pointer"
+            >
+              Get Started
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* ── Hero Section ────────────────────────────────────────────────────── */}
+      <section className="relative overflow-hidden pt-20 pb-16 md:pt-32 md:pb-24 border-b border-gray-100 dark:border-gray-900">
+        <div className="absolute -left-16 -top-16 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl" />
+        <div className="absolute right-10 bottom-0 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl" />
+        
+        <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
           <motion.div
-            key="landing-content"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20, scale: 0.95 }}
-            transition={{ duration: 0.5 }}
-            className="z-10 flex flex-col items-center text-center px-6 max-w-4xl"
+            transition={{ duration: 0.6 }}
+            className="space-y-6"
           >
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-              className="w-20 h-20 bg-white/15 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/20 mb-8 shadow-xl"
-            >
-              <Briefcase className="w-10 h-10 text-white" />
-            </motion.div>
-
-            <h1 className="text-4xl md:text-6xl font-extrabold text-white tracking-tight mb-6 leading-tight">
-              We value your <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-200 to-white">skills</span> <br className="hidden md:block" /> rather than resume.
+            <div className="inline-flex items-center gap-2 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 px-4 py-1.5 rounded-full text-xs font-semibold border border-indigo-100 dark:border-indigo-900/50">
+              <Zap className="w-3.5 h-3.5 fill-current" /> Next-Generation HR Management
+            </div>
+            
+            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-none text-gray-900 dark:text-white">
+              We value your <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-500 dark:from-indigo-400 dark:to-violet-300">skills</span> <br /> rather than resume.
             </h1>
             
-            <p className="text-lg md:text-xl text-indigo-100/90 mb-10 max-w-2xl font-medium">
-              Empowering organizations to discover, nurture, and manage top talent through skill-based insights and intuitive human resource management.
+            <p className="text-base md:text-xl text-gray-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
+              Empowering forward-thinking companies to manage teams, capture attendance, compute payroll, and approve leaves through an elegant dashboard.
             </p>
 
-            <div className="flex items-center gap-4">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => setIsRegistering(true)}
-                className="group relative inline-flex items-center gap-2 bg-white text-indigo-700 px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl transition-all duration-300"
+            <div className="flex justify-center gap-4 pt-4">
+              <button 
+                onClick={() => setIsRegistering(true)} 
+                className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition-all flex items-center gap-2 cursor-pointer"
               >
-                Register
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </motion.button>
-              
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => navigate('/login')}
-                className="group relative inline-flex items-center gap-2 bg-white/10 text-white border border-white/20 px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:bg-white/20 transition-all duration-300"
-              >
-                Log In
-              </motion.button>
-            </div>
-          </motion.div>
-        ) : (
-          <motion.div
-            key="register-content"
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            transition={{ duration: 0.4 }}
-            className="z-10 bg-white dark:bg-gray-900 border border-gray-250 dark:border-gray-800 rounded-3xl shadow-2xl w-full max-w-md p-8 relative"
-          >
-            <button 
-              onClick={() => setIsRegistering(false)} 
-              className="absolute top-5 right-5 w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:bg-gray-200 transition-colors"
-            >
-              <X className="w-4 h-4" />
-            </button>
-            
-            <div className="mb-6 text-center">
-              <h2 className="text-3xl font-bold text-gray-950 dark:text-white">Create Account</h2>
-              <p className="text-sm text-gray-500 dark:text-gray-400 mt-2 font-medium">Join us to discover top talent.</p>
-            </div>
-            
-            <form onSubmit={handleRegisterSubmit} className="space-y-4">
-              <div>
-                <div className="relative">
-                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                  <input 
-                    type="email" 
-                    value={email}
-                    onChange={e => setEmail(e.target.value)}
-                    placeholder="Email ID" 
-                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-gray-850 border border-gray-200 dark:border-gray-750 rounded-xl text-gray-800 dark:text-gray-100 placeholder-gray-400 focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/20 outline-none transition-all"
-                    required
-                  />
-                </div>
-              </div>
-              
-              <div>
-                <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                  <input 
-                    type="password" 
-                    value={password}
-                    onChange={e => setPassword(e.target.value)}
-                    placeholder="Password" 
-                    minLength={8}
-                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-gray-850 border border-gray-200 dark:border-gray-750 rounded-xl text-gray-800 dark:text-gray-100 placeholder-gray-400 focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/20 outline-none transition-all"
-                    required
-                  />
-                </div>
-              </div>
-              
-              <div>
-                <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                  <input 
-                    type="password" 
-                    value={confirmPassword}
-                    onChange={e => setConfirmPassword(e.target.value)}
-                    placeholder="Re-enter Password" 
-                    minLength={8}
-                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-gray-850 border border-gray-200 dark:border-gray-750 rounded-xl text-gray-800 dark:text-gray-100 placeholder-gray-400 focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/20 outline-none transition-all"
-                    required
-                  />
-                </div>
-              </div>
- 
-              <div className="grid grid-cols-2 gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => setRole('HR')}
-                  className={`flex items-center justify-center gap-2 py-3 rounded-xl border transition-all duration-200 ${
-                    role === 'HR' 
-                      ? 'bg-blue-600 text-white border-blue-600 shadow-md' 
-                      : 'bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100'
-                  }`}
-                >
-                      <Briefcase className="w-4 h-4" />
-                      <span className="font-semibold text-sm">HR</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setRole('Employee')}
-                      className={`flex items-center justify-center gap-2 py-3 rounded-xl border transition-all duration-200 ${
-                        role === 'Employee' 
-                          ? 'bg-blue-600 text-white border-blue-600 shadow-md' 
-                          : 'bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100'
-                      }`}
-                    >
-                      <User className="w-4 h-4" />
-                      <span className="font-semibold text-sm">Employee</span>
-                    </button>
-                  </div>
- 
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
-              >
-                {loading ? 'Processing...' : 'Register Account'} 
-                {!loading && <ArrowRight className="w-4 h-4" />}
+                Create Account <ArrowRight className="w-5 h-5" />
               </button>
- 
-              <div className="text-center mt-4">
-                <p className="text-sm text-gray-500 dark:text-gray-400">
-                  Already have an account?{' '}
-                  <button 
-                    type="button" 
-                    onClick={() => navigate('/login')} 
-                    className="text-blue-600 dark:text-blue-400 font-semibold hover:underline"
-                  >
-                    Log In
-                  </button>
-                </p>
-              </div>
-            </form>
+            </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* ── Features Section ────────────────────────────────────────────────── */}
+      <section className="py-20 max-w-6xl mx-auto px-6">
+        <div className="text-center space-y-3 mb-16">
+          <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white">Core Platform Features</h2>
+          <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto">Everything you need to streamline daily workforce management and analytics.</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {features.map((feat, i) => {
+            const Icon = feat.icon;
+            return (
+              <motion.div
+                key={feat.title}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05, duration: 0.4 }}
+                className="bg-white dark:bg-gray-900 rounded-2xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-lg hover:shadow-indigo-500/5 dark:hover:shadow-indigo-500/2 hover:border-indigo-500/50 dark:hover:border-indigo-500/30 transition-all duration-300"
+              >
+                <div className={`w-11 h-11 rounded-xl flex items-center justify-center mb-5 ${feat.color}`}>
+                  <Icon className="w-5 h-5" />
+                </div>
+                <h3 className="font-bold text-gray-900 dark:text-white mb-2">{feat.title}</h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{feat.desc}</p>
+              </motion.div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ── Statistics / Trust Section ───────────────────────────────────────── */}
+      <section className="py-16 bg-white dark:bg-gray-900/50 border-y border-gray-200/60 dark:border-gray-900">
+        <div className="max-w-5xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div>
+            <p className="text-4xl md:text-5xl font-black text-indigo-600 dark:text-indigo-400">12+</p>
+            <p className="text-xs uppercase tracking-wider text-gray-400 mt-2 font-bold">Active Staff</p>
+          </div>
+          <div>
+            <p className="text-4xl md:text-5xl font-black text-violet-600 dark:text-violet-400">99.9%</p>
+            <p className="text-xs uppercase tracking-wider text-gray-400 mt-2 font-bold">System Uptime</p>
+          </div>
+          <div>
+            <p className="text-4xl md:text-5xl font-black text-emerald-600 dark:text-emerald-400">100%</p>
+            <p className="text-xs uppercase tracking-wider text-gray-400 mt-2 font-bold">Secured Sessions</p>
+          </div>
+          <div>
+            <p className="text-4xl md:text-5xl font-black text-amber-600 dark:text-amber-400">SQLite</p>
+            <p className="text-xs uppercase tracking-wider text-gray-400 mt-2 font-bold">Local Storage</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA Banner ──────────────────────────────────────────────────────── */}
+      <section className="py-20 text-center max-w-4xl mx-auto px-6">
+        <div className="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-3xl p-10 md:p-16 text-white shadow-xl relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.08),transparent)]" />
+          <div className="relative z-10 space-y-6">
+            <h2 className="text-3xl md:text-4xl font-extrabold leading-tight">Ready to streamline your HR workspace?</h2>
+            <p className="text-indigo-100 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
+              Create an administrative HR account or an Employee profile to begin tracking attendance, leaves, and payroll records instantly.
+            </p>
+            <button 
+              onClick={() => setIsRegistering(true)} 
+              className="bg-white text-indigo-700 hover:bg-indigo-50 font-bold px-8 py-3.5 rounded-xl shadow-lg transition-all inline-flex items-center gap-2 cursor-pointer"
+            >
+              Get Started Free <ArrowRight className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Footer ──────────────────────────────────────────────────────────── */}
+      <footer className="mt-auto py-8 bg-white dark:bg-gray-950 border-t border-gray-200 dark:border-gray-900 transition-colors">
+        <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-center">
+          <p className="text-xs text-gray-500 dark:text-gray-400">&copy; {new Date().getFullYear()} HRMS Suite. All rights reserved.</p>
+          <div className="flex gap-6 text-xs text-gray-500 dark:text-gray-400">
+            <span className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer">Privacy Policy</span>
+            <span className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer">Terms of Service</span>
+          </div>
+        </div>
+      </footer>
+
+      {/* ── Registration / Modal Overlay ────────────────────────────────────── */}
+      <AnimatePresence>
+        {isRegistering && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsRegistering(false)}
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            />
+            
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              transition={{ type: 'spring', damping: 25 }}
+              className="relative w-full max-w-md bg-white dark:bg-gray-900 border border-gray-150 dark:border-gray-800 rounded-3xl shadow-2xl p-8 flex flex-col overflow-hidden"
+            >
+              <button 
+                onClick={() => setIsRegistering(false)} 
+                className="absolute top-5 right-5 w-8 h-8 flex items-center justify-center rounded-full bg-gray-50 dark:bg-gray-850 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-400 dark:text-gray-200 transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+              
+              <div className="mb-6 text-center">
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Create Account</h2>
+                <p className="text-sm text-gray-500 dark:text-gray-400 mt-2 font-medium">Join us to manage and monitor talent.</p>
+              </div>
+              
+              <form onSubmit={handleRegisterSubmit} className="space-y-4">
+                <div>
+                  <div className="relative">
+                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                    <input 
+                      type="text" 
+                      value={email}
+                      onChange={e => setEmail(e.target.value)}
+                      placeholder="Email ID / Username" 
+                      className="w-full pl-11 pr-4 py-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm outline-none transition-all"
+                      required
+                    />
+                  </div>
+                </div>
+                
+                <div>
+                  <div className="relative">
+                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                    <input 
+                      type="password" 
+                      value={password}
+                      onChange={e => setPassword(e.target.value)}
+                      placeholder="Password" 
+                      minLength={8}
+                      className="w-full pl-11 pr-4 py-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm outline-none transition-all"
+                      required
+                    />
+                  </div>
+                </div>
+                
+                <div>
+                  <div className="relative">
+                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                    <input 
+                      type="password" 
+                      value={confirmPassword}
+                      onChange={e => setConfirmPassword(e.target.value)}
+                      placeholder="Confirm Password" 
+                      minLength={8}
+                      className="w-full pl-11 pr-4 py-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm outline-none transition-all"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setRole('HR')}
+                    className={`flex items-center justify-center gap-2 py-2.5 rounded-xl border transition-all duration-200 cursor-pointer ${
+                      role === 'HR' 
+                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-md' 
+                        : 'bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
+                    }`}
+                  >
+                    <Briefcase className="w-4 h-4" />
+                    <span className="font-semibold text-sm">HR / Admin</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRole('Employee')}
+                    className={`flex items-center justify-center gap-2 py-2.5 rounded-xl border transition-all duration-200 cursor-pointer ${
+                      role === 'Employee' 
+                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-md' 
+                        : 'bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
+                    }`}
+                  >
+                    <User className="w-4 h-4" />
+                    <span className="font-semibold text-sm">Employee</span>
+                  </button>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full mt-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  {loading ? 'Processing...' : 'Register Account'} 
+                  {!loading && <ArrowRight className="w-4 h-4" />}
+                </button>
+
+                <div className="text-center mt-4">
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                    Already have an account?{' '}
+                    <button 
+                      type="button" 
+                      onClick={() => { setIsRegistering(false); navigate('/login'); }} 
+                      className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline cursor-pointer"
+                    >
+                      Log In
+                    </button>
+                  </p>
+                </div>
+              </form>
+            </motion.div>
+          </div>
         )}
       </AnimatePresence>
     </div>
