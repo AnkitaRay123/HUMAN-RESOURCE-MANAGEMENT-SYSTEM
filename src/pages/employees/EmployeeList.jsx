@@ -104,6 +104,34 @@ export default function EmployeeList() {
     }
   };
 
+  const handleExport = () => {
+    const headers = ['Name', 'Email', 'Phone', 'Department', 'Position', 'Salary', 'Status', 'Join Date', 'Gender', 'DOB', 'Address'];
+    const rows = employees.map(e => [
+      e.name,
+      e.email,
+      e.phone || '',
+      e.department || '',
+      e.position || '',
+      e.salary || '',
+      e.status || '',
+      e.joinDate || '',
+      e.gender || '',
+      e.dob || '',
+      e.address || ''
+    ]);
+
+    const csvContent = "data:text/csv;charset=utf-8," 
+      + [headers.join(','), ...rows.map(r => r.map(val => `"${String(val).replace(/"/g, '""')}"`).join(','))].join('\n');
+      
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", `Employees_Export_${new Date().toISOString().split('T')[0]}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -114,7 +142,7 @@ export default function EmployeeList() {
         </div>
         <div className="flex gap-2">
           <button
-            onClick={() => {}}
+            onClick={handleExport}
             className="flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 text-sm transition-colors"
           >
             <Download className="w-4 h-4" /> Export
