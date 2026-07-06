@@ -91,38 +91,63 @@ export default function Landing() {
       </header>
 
       {/* ── Hero Section ────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden pt-20 pb-16 md:pt-32 md:pb-24 border-b border-gray-100 dark:border-gray-900">
+      <section className="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-gray-100 dark:border-gray-900">
         <div className="absolute -left-16 -top-16 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl" />
         <div className="absolute right-10 bottom-0 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl" />
         
-        <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="space-y-6"
-          >
-            <div className="inline-flex items-center gap-2 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 px-4 py-1.5 rounded-full text-xs font-semibold border border-indigo-100 dark:border-indigo-900/50">
-              <Zap className="w-3.5 h-3.5 fill-current" /> Next-Generation HR Management
-            </div>
+        <div className="max-w-6xl mx-auto px-6 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
-            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-none text-gray-900 dark:text-white">
-              We value your <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-500 dark:from-indigo-400 dark:to-violet-300">skills</span> <br /> rather than resume.
-            </h1>
-            
-            <p className="text-base md:text-xl text-gray-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
-              Empowering forward-thinking companies to manage teams, capture attendance, compute payroll, and approve leaves through an elegant dashboard.
-            </p>
+            {/* Left Content */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+              className="lg:col-span-7 space-y-6 text-left"
+            >
+              <div className="inline-flex items-center gap-2 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 px-4 py-1.5 rounded-full text-xs font-semibold border border-indigo-100 dark:border-indigo-900/50">
+                <Zap className="w-3.5 h-3.5 fill-current" /> Next-Generation HR Management
+              </div>
+              
+              <h1 className="text-4xl md:text-5xl xl:text-6xl font-extrabold tracking-tight leading-tight text-gray-900 dark:text-white">
+                We value your <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-500 dark:from-indigo-400 dark:to-violet-300">skills</span> <br className="hidden sm:block" /> rather than resume.
+              </h1>
+              
+              <p className="text-base md:text-lg text-gray-500 dark:text-gray-400 leading-relaxed max-w-xl">
+                Empowering forward-thinking companies to manage teams, capture attendance, compute payroll, and approve leaves through an elegant dashboard.
+              </p>
 
-            <div className="flex justify-center gap-4 pt-4">
-              <button 
-                onClick={() => setIsRegistering(true)} 
-                className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition-all flex items-center gap-2 cursor-pointer"
-              >
-                Create Account <ArrowRight className="w-5 h-5" />
-              </button>
-            </div>
-          </motion.div>
+              <div className="flex gap-4 pt-2">
+                <button 
+                  onClick={() => setIsRegistering(true)} 
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all flex items-center gap-2 cursor-pointer"
+                >
+                  Create Account <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </motion.div>
+
+            {/* Right Video / Graphic */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.15 }}
+              className="lg:col-span-5"
+            >
+              <div className="relative group rounded-3xl p-1.5 bg-gradient-to-br from-indigo-500/20 to-violet-500/20 dark:from-indigo-400/10 dark:to-violet-400/10 border border-white/20 shadow-2xl overflow-hidden aspect-[4/3] sm:aspect-video lg:aspect-square xl:aspect-[4/3]">
+                <video
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="w-full h-full object-cover rounded-[1.25rem] shadow-inner"
+                  src="https://assets.mixkit.co/videos/preview/mixkit-business-people-meeting-in-a-modern-office-48480-large.mp4"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none rounded-[1.25rem]" />
+              </div>
+            </motion.div>
+            
+          </div>
         </div>
       </section>
 
