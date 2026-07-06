@@ -168,7 +168,13 @@ export default function Landing() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.05, duration: 0.4 }}
-                className="bg-white dark:bg-gray-900 rounded-2xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-lg hover:shadow-indigo-500/5 dark:hover:shadow-indigo-500/2 hover:border-indigo-500/50 dark:hover:border-indigo-500/30 transition-all duration-300"
+                whileHover={{ 
+                  y: -6,
+                  scale: 1.02,
+                  boxShadow: "0 12px 24px -10px rgba(99, 102, 241, 0.25), inset 1px 1px 0 rgba(255,255,255,0.15), inset -1px -1px 0 rgba(0,0,0,0.15)"
+                }}
+                whileTap={{ scale: 0.985, y: -2 }}
+                className="bg-white dark:bg-gray-900 rounded-2xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm hover:border-indigo-500/50 dark:hover:border-indigo-500/40 hover:bg-gradient-to-br hover:from-white hover:to-indigo-50/10 dark:hover:from-gray-900 dark:hover:to-indigo-950/5 cursor-pointer"
               >
                 <div className={`w-11 h-11 rounded-xl flex items-center justify-center mb-5 ${feat.color}`}>
                   <Icon className="w-5 h-5" />
