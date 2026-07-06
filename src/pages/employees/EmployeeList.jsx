@@ -279,8 +279,14 @@ export default function EmployeeList() {
                 key={emp.id}
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: i * 0.04 }}
-                className="bg-white dark:bg-gray-900 rounded-2xl p-5 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-all group"
+                transition={{ delay: i * 0.04, duration: 0.3 }}
+                whileHover={{ 
+                  y: -5,
+                  scale: 1.015,
+                  boxShadow: "0 12px 20px -10px rgba(99, 102, 241, 0.2), inset 1px 1px 0 rgba(255,255,255,0.12), inset -1px -1px 0 rgba(0,0,0,0.12)"
+                }}
+                whileTap={{ scale: 0.985, y: -2 }}
+                className="bg-white dark:bg-gray-900 rounded-2xl p-5 border border-gray-200 dark:border-gray-700 shadow-sm hover:border-indigo-500/50 dark:hover:border-indigo-500/40 hover:bg-gradient-to-br hover:from-white hover:to-indigo-50/5 dark:hover:from-gray-900 dark:hover:to-indigo-950/2 transition-colors duration-300 group cursor-pointer"
               >
                 <div className="flex flex-col items-center text-center">
                   <Avatar name={emp.name} size="xl" />
