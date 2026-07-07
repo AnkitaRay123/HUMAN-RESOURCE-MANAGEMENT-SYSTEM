@@ -66,16 +66,16 @@ export default function Landing() {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 flex flex-col font-sans transition-colors duration-300 relative">
       
       {/* Background Looping Tech Video */}
-      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none bg-black">
+      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none bg-gray-50 dark:bg-gray-950">
         <video
           autoPlay
           loop
           muted
           playsInline
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-center opacity-40 dark:opacity-30"
           src="/background-video.mp4"
         />
-        <div className="absolute inset-0 bg-white/60 dark:bg-gray-950/60" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/30 via-white/50 to-white/90 dark:from-gray-950/40 dark:via-gray-950/60 dark:to-gray-950/90" />
       </div>
 
       {/* ── Navbar ───────────────────────────────────────────────────────────── */}
@@ -175,9 +175,8 @@ export default function Landing() {
               <motion.div
                 key={feat.title}
                 initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05, duration: 0.4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 + (i * 0.05), duration: 0.4 }}
                 whileHover={{ 
                   y: -6,
                   scale: 1.02,
