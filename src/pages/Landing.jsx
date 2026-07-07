@@ -66,16 +66,16 @@ export default function Landing() {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 flex flex-col font-sans transition-colors duration-300 relative">
       
       {/* Background Looping Tech Video */}
-      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none">
+      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none bg-gray-50 dark:bg-gray-950">
         <video
           autoPlay
           loop
           muted
           playsInline
-          className="w-full h-full object-cover opacity-[0.06] dark:opacity-[0.03] filter blur-[1px]"
+          className="w-full h-full object-cover object-center opacity-40 dark:opacity-30"
           src="/background-video.mp4"
         />
-        <div className="absolute inset-0 bg-gradient-to-tr from-gray-50/20 via-transparent to-gray-50/20 dark:from-gray-950/20 dark:via-transparent dark:to-gray-950/20" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/30 via-white/50 to-white/90 dark:from-gray-950/40 dark:via-gray-950/60 dark:to-gray-950/90" />
       </div>
 
       {/* ── Navbar ───────────────────────────────────────────────────────────── */}
