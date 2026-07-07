@@ -111,7 +111,12 @@ export default function Landing() {
         <div className="max-w-6xl mx-auto px-6 relative z-10">
           <div className="flex items-center min-h-[40vh] py-10">
             {/* Main Content */}
-            <div className="max-w-3xl space-y-8 text-left">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="max-w-3xl space-y-8 text-left"
+            >
               <div className="inline-flex items-center gap-2 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 px-4 py-1.5 rounded-full text-xs font-semibold border border-indigo-100 dark:border-indigo-900/50">
                 <Zap className="w-3.5 h-3.5 fill-current" /> Next-Generation HR Management
               </div>
@@ -132,13 +137,13 @@ export default function Landing() {
                   Create Account <ArrowRight className="w-5 h-5" />
                 </button>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* ── Features Section ────────────────────────────────────────────────── */}
-      <section className="py-20 max-w-6xl mx-auto px-6">
+      <section className="relative z-10 py-20 max-w-6xl mx-auto px-6">
         <div className="text-center space-y-3 mb-16">
           <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white">Core Platform Features</h2>
           <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto">Everything you need to streamline daily workforce management and analytics.</p>
@@ -150,6 +155,10 @@ export default function Landing() {
             return (
               <motion.div
                 key={feat.title}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05, duration: 0.4 }}
                 whileHover={{ 
                   y: -6,
                   scale: 1.02,
@@ -170,7 +179,7 @@ export default function Landing() {
       </section>
 
       {/* ── Statistics / Trust Section ───────────────────────────────────────── */}
-      <section className="py-16 bg-white dark:bg-gray-900/50 border-y border-gray-200/60 dark:border-gray-900">
+      <section className="relative z-10 py-16 bg-white dark:bg-gray-900/50 border-y border-gray-200/60 dark:border-gray-900">
         <div className="max-w-5xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           <div>
             <p className="text-4xl md:text-5xl font-black text-indigo-600 dark:text-indigo-400">12+</p>
@@ -192,7 +201,7 @@ export default function Landing() {
       </section>
 
       {/* ── CTA Banner ──────────────────────────────────────────────────────── */}
-      <section className="py-20 text-center max-w-4xl mx-auto px-6">
+      <section className="relative z-10 py-20 text-center max-w-4xl mx-auto px-6">
         <div className="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-3xl p-10 md:p-16 text-white shadow-xl relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.08),transparent)]" />
           
@@ -230,7 +239,7 @@ export default function Landing() {
       </section>
 
       {/* ── Footer ──────────────────────────────────────────────────────────── */}
-      <footer className="mt-auto py-8 bg-white dark:bg-gray-950 border-t border-gray-200 dark:border-gray-900 transition-colors">
+      <footer className="relative z-10 mt-auto py-8 bg-white dark:bg-gray-950 border-t border-gray-200 dark:border-gray-900 transition-colors">
         <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-center">
           <p className="text-xs text-gray-500 dark:text-gray-400">&copy; {new Date().getFullYear()} HRMS Suite. All rights reserved.</p>
           <div className="flex gap-6 text-xs text-gray-500 dark:text-gray-400">
