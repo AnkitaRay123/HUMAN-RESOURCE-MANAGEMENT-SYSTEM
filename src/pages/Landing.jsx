@@ -73,7 +73,7 @@ export default function Landing() {
           muted
           playsInline
           className="w-full h-full object-cover opacity-[0.06] dark:opacity-[0.03] filter blur-[1px]"
-          src="https://assets.mixkit.co/videos/preview/mixkit-abstract-glowing-digital-connections-40722-large.mp4"
+          src="/background-video.mp4"
         />
         <div className="absolute inset-0 bg-gradient-to-tr from-gray-50/20 via-transparent to-gray-50/20 dark:from-gray-950/20 dark:via-transparent dark:to-gray-950/20" />
       </div>
