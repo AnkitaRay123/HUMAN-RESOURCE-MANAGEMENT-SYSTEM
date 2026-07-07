@@ -72,10 +72,10 @@ export default function Landing() {
           loop
           muted
           playsInline
-          className="w-full h-full object-cover object-center opacity-100"
+          className="w-full h-full object-cover object-center"
           src="/background-video.mp4"
         />
-        <div className="absolute inset-0 bg-white/70 dark:bg-gray-950/80" />
+        <div className="absolute inset-0 bg-white/60 dark:bg-gray-950/60" />
       </div>
 
       {/* ── Navbar ───────────────────────────────────────────────────────────── */}
