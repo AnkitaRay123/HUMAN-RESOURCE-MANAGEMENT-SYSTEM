@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import LogoImage from '../assets/logo.png';
-import HeroImage from '../assets/hero_workspace.png';
+
 
 export default function Landing() {
   const navigate = useNavigate();
@@ -109,54 +109,35 @@ export default function Landing() {
         <div className="absolute right-10 bottom-0 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl" />
         
         <div className="max-w-6xl mx-auto px-6 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
-            {/* Left Content */}
+          <div className="flex items-center min-h-[40vh] py-10">
+            {/* Main Content */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="lg:col-span-7 space-y-6 text-left"
+              className="max-w-3xl space-y-8 text-left"
             >
               <div className="inline-flex items-center gap-2 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 px-4 py-1.5 rounded-full text-xs font-semibold border border-indigo-100 dark:border-indigo-900/50">
                 <Zap className="w-3.5 h-3.5 fill-current" /> Next-Generation HR Management
               </div>
               
-              <h1 className="text-4xl md:text-5xl xl:text-6xl font-extrabold tracking-tight leading-tight text-gray-900 dark:text-white">
+              <h1 className="text-4xl md:text-5xl xl:text-7xl font-extrabold tracking-tight leading-tight text-gray-900 dark:text-white">
                 We value your <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-500 dark:from-indigo-400 dark:to-violet-300">skills</span> <br className="hidden sm:block" /> rather than resume.
               </h1>
               
-              <p className="text-base md:text-lg text-gray-500 dark:text-gray-400 leading-relaxed max-w-xl">
+              <p className="text-base md:text-xl text-gray-500 dark:text-gray-400 leading-relaxed max-w-xl">
                 Empowering forward-thinking companies to manage teams, capture attendance, compute payroll, and approve leaves through an elegant dashboard.
               </p>
 
-              <div className="flex gap-4 pt-2">
+              <div className="flex gap-4 pt-4">
                 <button 
                   onClick={() => setIsRegistering(true)} 
-                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all flex items-center gap-2 cursor-pointer"
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-4 rounded-xl shadow-lg transition-all flex items-center gap-2 cursor-pointer text-lg"
                 >
-                  Create Account <ArrowRight className="w-4 h-4" />
+                  Create Account <ArrowRight className="w-5 h-5" />
                 </button>
               </div>
             </motion.div>
-
-            {/* Right Video / Graphic */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-              className="lg:col-span-5"
-            >
-              <div className="relative group rounded-3xl border border-indigo-500/30 dark:border-indigo-400/20 shadow-2xl overflow-hidden aspect-[4/3] sm:aspect-video lg:aspect-square xl:aspect-[4/3]">
-                <img
-                  className="w-full h-full object-cover rounded-3xl"
-                  src={HeroImage}
-                  alt="Professional office workspace collaboration"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent pointer-events-none" />
-              </div>
-            </motion.div>
-            
           </div>
         </div>
       </section>
@@ -175,8 +156,9 @@ export default function Landing() {
               <motion.div
                 key={feat.title}
                 initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 + (i * 0.05), duration: 0.4 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05, duration: 0.4 }}
                 whileHover={{ 
                   y: -6,
                   scale: 1.02,
