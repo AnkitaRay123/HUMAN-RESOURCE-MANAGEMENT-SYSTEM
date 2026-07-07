@@ -111,12 +111,7 @@ export default function Landing() {
         <div className="max-w-6xl mx-auto px-6 relative z-10">
           <div className="flex items-center min-h-[40vh] py-10">
             {/* Main Content */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="max-w-3xl space-y-8 text-left"
-            >
+            <div className="max-w-3xl space-y-8 text-left">
               <div className="inline-flex items-center gap-2 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 px-4 py-1.5 rounded-full text-xs font-semibold border border-indigo-100 dark:border-indigo-900/50">
                 <Zap className="w-3.5 h-3.5 fill-current" /> Next-Generation HR Management
               </div>
@@ -137,7 +132,7 @@ export default function Landing() {
                   Create Account <ArrowRight className="w-5 h-5" />
                 </button>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -155,10 +150,6 @@ export default function Landing() {
             return (
               <motion.div
                 key={feat.title}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05, duration: 0.4 }}
                 whileHover={{ 
                   y: -6,
                   scale: 1.02,
